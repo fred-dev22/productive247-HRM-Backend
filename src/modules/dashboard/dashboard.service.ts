@@ -2,7 +2,7 @@ import { Injectable } from '@nestjs/common';
 import { PrismaService } from '../../prisma/prisma.service';
 
 const PENDING_STATUSES = ['Pending', 'InApprovalN1', 'InApprovalN2', 'InApprovalN3', 'InApprovalN4'];
-const APPROVED_LIKE = ['Approved', 'Registered', 'Done', 'Regularized'];
+const APPROVED_LIKE = ['Approved', 'Consumed', 'Registered', 'Done', 'Regularized'];
 
 // Chiffres du tableau de bord RH : tous calcules en base par des COUNT, sur
 // l'ensemble des donnees (jamais sur une liste partiellement chargee), sans
@@ -61,7 +61,7 @@ export class DashboardService {
           EndDate: { gte: today },
         },
       }),
-      this.prisma.leaveRequest.count({ where: { ...base, Status: 'Approved' } }),
+      this.prisma.leaveRequest.count({ where: { ...base, Status: { in: ['Approved', 'Consumed'] } } }),
     ]);
     return { pending, approvedThisMonth, absentToday, approvedTotal };
   }
